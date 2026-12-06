@@ -1,4 +1,4 @@
-
+from PhoneValidator import PhoneValidator
 from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser, QComboBox, QHBoxLayout, QMessageBox
 from datetime import date
 
@@ -54,6 +54,8 @@ class CardApp(QFrame):
         lyt.addWidget(LB_phone, 4, 0)
 
         self.LE_phone = QLineEdit()
+        self.phone_validator = PhoneValidator(self)
+        self.LE_phone.setValidator(self.phone_validator)
         lyt.addWidget(self.LE_phone, 4, 1)
 
         # .. sixth row
@@ -156,6 +158,15 @@ Age:      {age}
         return card
 
     def show_message(self):
+
+        if not self.LE_phone.hasAcceptableInput():
+            QMessageBox.warning(
+                self,
+                "Invalid Phone Number",
+                "Please enter a 10-digit phone number."
+            )
+
+            return
 
         card = self.on_print_clicked()
 
