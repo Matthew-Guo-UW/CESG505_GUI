@@ -1,6 +1,6 @@
 
 from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser, QComboBox, QHBoxLayout, QMessageBox
-
+from datetime import date
 
 class CardApp(QFrame):
 
@@ -107,6 +107,21 @@ class CardApp(QFrame):
         month = self.CB_month.currentText()
         day = self.CB_day.currentText()
 
+    def calculate_age(self):
+
+        year = int(self.CB_year.currentText())
+        month = int(self.CB_month.currentText())
+        day = int(self.CB_day.currentText())
+
+        today = date.today()
+
+        age = today.year - year
+
+        if (today.month, today.day) < (month, day):
+            age -= 1
+
+        return age
+
     def set_defaults(self):
         self.CB_year.setCurrentText("2000")
         self.CB_month.setCurrentText("1")
@@ -124,6 +139,7 @@ class CardApp(QFrame):
         year = self.CB_year.currentText()
         month = self.CB_month.currentText()
         day = self.CB_day.currentText()
+        age = self.calculate_age()
 
         card = f"""
 Name:    {name}
@@ -132,6 +148,7 @@ City:    {city},  {zip}
 Phone:   {phone}
 Email:   {email}
 DOB =    {year}/{month}/{day}
+Age:      {age}
 """
         #print(card)
         self.viewer.setText(card)
