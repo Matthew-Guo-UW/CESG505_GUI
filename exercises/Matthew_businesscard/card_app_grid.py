@@ -1,5 +1,5 @@
 
-from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser, QComboBox, QHBoxLayout
+from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser, QComboBox, QHBoxLayout, QMessageBox
 
 
 class CardApp(QFrame):
@@ -96,7 +96,7 @@ class CardApp(QFrame):
         PB_print = QPushButton("Print")
         lyt.addWidget(PB_print, 7, 0, 1, 2)
 
-        PB_print.clicked.connect(self.on_print_clicked)
+        PB_print.clicked.connect(self.show_message)
         self.LE_name.textEdited.connect(self.on_print_clicked)
         self.LE_address.textEdited.connect(self.on_print_clicked)
         self.LE_city.textEdited.connect(self.on_print_clicked)
@@ -135,3 +135,19 @@ DOB =    {year}/{month}/{day}
 """
         #print(card)
         self.viewer.setText(card)
+
+        return card
+
+    def show_message(self):
+
+        card = self.on_print_clicked()
+
+        msg = QMessageBox(self)
+
+        msg.setWindowTitle("Business Card")
+
+        msg.setText(card)
+
+        msg.setStandardButtons(QMessageBox.StandardButton.Ok)
+
+        msg.exec()
