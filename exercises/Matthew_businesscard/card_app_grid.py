@@ -1,5 +1,5 @@
 
-from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser
+from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser, QComboBox, QHBoxLayout
 
 
 class CardApp(QFrame):
@@ -8,6 +8,7 @@ class CardApp(QFrame):
         super().__init__()
         self.initUI()
         self.set_defaults()
+        self.on_print_clicked()
         self.show()
 
     def initUI(self):
@@ -55,14 +56,45 @@ class CardApp(QFrame):
         self.LE_phone = QLineEdit()
         lyt.addWidget(self.LE_phone, 4, 1)
 
+        # .. sixth row
+        LB_email = QLabel("Email:")
+        lyt.addWidget(LB_email, 5, 0)
+
+        self.LE_email = QLineEdit()
+        lyt.addWidget(self.LE_email, 5, 1)
+
+        # .. seventh row
+        LB_DOB = QLabel("DOB:")
+        lyt.addWidget(LB_DOB, 6, 0)
+
+        self.CB_year = QComboBox()
+        for i in range(1926, 2026):
+            self.CB_year.addItem(str(i))
+
+        self.CB_month = QComboBox()
+        for i in range(1, 13):
+            self.CB_month.addItem(str(i))
+
+        self.CB_day = QComboBox()
+        for i in range(1, 32):
+            self.CB_day.addItem(str(i))
+
+        DOB_lyt = QHBoxLayout()
+
+        DOB_lyt.addWidget(self.CB_year)
+        DOB_lyt.addWidget(self.CB_month)
+        DOB_lyt.addWidget(self.CB_day)
+
+        lyt.addLayout(DOB_lyt, 6, 1)
+
         # add a viewer
         self.viewer = QTextBrowser()
-        lyt.addWidget(self.viewer, 0, 2, 6, 1)
+        lyt.addWidget(self.viewer, 0, 2, 8, 1)
 
         # print button
 
         PB_print = QPushButton("Print")
-        lyt.addWidget(PB_print, 5, 0, 1, 2)
+        lyt.addWidget(PB_print, 7, 0, 1, 2)
 
         PB_print.clicked.connect(self.on_print_clicked)
         self.LE_name.textEdited.connect(self.on_print_clicked)
@@ -70,9 +102,15 @@ class CardApp(QFrame):
         self.LE_city.textEdited.connect(self.on_print_clicked)
         self.LE_zip.textEdited.connect(self.on_print_clicked)
         self.LE_phone.textEdited.connect(self.on_print_clicked)
-
+        self.LE_email.textEdited.connect(self.on_print_clicked)
+        year = self.CB_year.currentText()
+        month = self.CB_month.currentText()
+        day = self.CB_day.currentText()
 
     def set_defaults(self):
+        self.CB_year.setCurrentText("2000")
+        self.CB_month.setCurrentText("1")
+        self.CB_day.setCurrentText("1")
         pass
 
     def on_print_clicked(self):
@@ -82,11 +120,18 @@ class CardApp(QFrame):
         city = self.LE_city.text()
         zip = self. LE_zip.text()
         phone = self.LE_phone.text()
+        email = self.LE_email.text()
+        year = self.CB_year.currentText()
+        month = self.CB_month.currentText()
+        day = self.CB_day.currentText()
+
         card = f"""
 Name:    {name}
 Address: {address}
 City:    {city},  {zip}
 Phone:   {phone}
+Email:   {email}
+DOB =    {year}/{month}/{day}
 """
         #print(card)
         self.viewer.setText(card)
